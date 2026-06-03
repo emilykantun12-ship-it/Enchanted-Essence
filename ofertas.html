@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas | Enchanted Essence</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+<header>
+    <div class="header-superior">
+        <div class="logo-box">
+            <img src="../imagenes/logo.jpeg" alt="Logo Enchanted Essence">
+        </div>
+
+        <div class="titulo-header">
+            <h1>Enchanted Essence</h1>
+            <p class="slogan">Fragancias que encantan tus sentidos</p>
+        </div>
+    </div>
+
+    <nav>
+        <a class="" href="../index.html">Inicio</a>
+        <a class="" href="../paginas/productos.html">Productos</a>
+        <a class="activo" href="../paginas/ofertas.html">Ofertas</a>
+        <a class="" href="../paginas/nosotros.html">Nosotros</a>
+        <a class="" href="../paginas/contacto.html">Contacto</a>
+        <a class="" href="../paginas/carrito.html">🛒 Carrito</a>
+    </nav>
+</header>
+
+<section class="container">
+    <h2 class="section-title">Promociones especiales</h2>
+
+    
+
+    <div class="cards">
+        <div class="card">
+            <img src="../imagenes/oferta1.jpg" alt="2x1 en lociones">
+            <span class="promo-badge">2x1 aplicado</span>
+            <h3>2x1 en lociones</h3>
+            <p>Agrega dos lociones seleccionadas y paga solo una.</p>
+            <p class="precio-anterior">$620 MXN</p>
+            <p class="precio-oferta">$310 MXN</p>
+            <p class="ahorro">Ahorras $310 MXN</p>
+            <button class="btn-carrito" onclick="agregarOferta('2x1 en lociones', 'A Thousand Wishes + Japanese Cherry', 310, '../imagenes/oferta1.jpg', 2, 'Promo 2x1')">
+                🛒 Agregar oferta
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="../imagenes/oferta2.jpeg" alt="30% de descuento">
+            <span class="promo-badge">30% de descuento</span>
+            <h3>Crema corporal con descuento</h3>
+            <p>Promoción especial en cremas corporales seleccionadas.</p>
+            <p class="precio-anterior">$299 MXN</p>
+            <p class="precio-oferta">$209 MXN</p>
+            <p class="ahorro">Ahorras $90 MXN</p>
+            <button class="btn-carrito" onclick="agregarOferta('30% de descuento', 'Crema corporal seleccionada', 209, '../imagenes/oferta2.jpeg', 1, 'Promo 30%')">
+                🛒 Agregar oferta
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="../imagenes/oferta3.jpg" alt="Combo especial">
+            <span class="promo-badge">Combo especial</span>
+            <h3>Crema + loción</h3>
+            <p>Combo especial para regalar o para uso personal.</p>
+            <p class="precio-anterior">$609 MXN</p>
+            <p class="precio-oferta">$549 MXN</p>
+            <p class="ahorro">Ahorras $60 MXN</p>
+            <button class="btn-carrito" onclick="agregarOferta('Combo especial', 'Crema + loción', 549, '../imagenes/oferta3.jpg', 1, 'Promo combo')">
+                🛒 Agregar combo
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 COBACAM Plantel 08 Nunkiní</p>
+</footer>
+
+<script>
+function agregarOferta(tipo, nombre, precio, imagen, cantidad, promo) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    carrito.push({
+        tipo: tipo,
+        nombre: nombre,
+        precio: precio,
+        imagen: imagen,
+        cantidad: cantidad,
+        promo: promo
+    });
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    alert("Oferta agregada al carrito 🛒");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | Enchanted Essence</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+<header>
+    <div class="header-superior">
+        <div class="logo-box">
+            <img src="../imagenes/logo.jpeg" alt="Logo Enchanted Essence">
+        </div>
+
+        <div class="titulo-header">
+            <h1>Enchanted Essence</h1>
+            <p class="slogan">Fragancias que encantan tus sentidos</p>
+        </div>
+    </div>
+
+    <nav>
+        <a class="" href="../index.html">Inicio</a>
+        <a class="" href="../paginas/productos.html">Productos</a>
+        <a class="" href="../paginas/ofertas.html">Ofertas</a>
+        <a class="" href="../paginas/nosotros.html">Nosotros</a>
+        <a class="" href="../paginas/contacto.html">Contacto</a>
+        <a class="activo" href="../paginas/carrito.html">🛒 Carrito</a>
+    </nav>
+</header>
+
+<section class="container">
+    <h2 class="section-title">Mi carrito</h2>
+
+    <div class="carrito-box">
+        <input type="text" id="nombreCliente" placeholder="Escribe tu nombre">
+
+        <div id="carrito"></div>
+
+        <div id="resumenPromos"></div>
+
+        <h3 id="total"></h3>
+
+        <button onclick="ordenarWhatsApp()">Ordenar por WhatsApp</button>
+        <button onclick="vaciarCarrito()" style="margin-left: 10px; background:#5c2f3b;">Vaciar carrito</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 COBACAM Plantel 08 Nunkiní</p>
+</footer>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+function mostrarCarrito() {
+    const contenedor = document.getElementById("carrito");
+    const totalTexto = document.getElementById("total");
+    const resumenPromos = document.getElementById("resumenPromos");
+
+    contenedor.innerHTML = "";
+    resumenPromos.innerHTML = "";
+
+    if (carrito.length === 0) {
+        contenedor.innerHTML = "<p>Tu carrito está vacío.</p>";
+        totalTexto.textContent = "";
+        return;
+    }
+
+    let total = 0;
+    let promos = [];
+
+    carrito.forEach((producto, index) => {
+        total += producto.precio * producto.cantidad;
+
+        if (producto.promo) {
+            promos.push(producto.promo + ": " + producto.nombre);
+        }
+
+        contenedor.innerHTML += `
+            <div class="producto-carrito">
+                <img src="${producto.imagen}" alt="${producto.nombre}">
+                <div>
+                    <h3>${producto.nombre}</h3>
+                    <p>${producto.tipo}</p>
+                    ${producto.promo ? `<p><strong>Promoción:</strong> ${producto.promo}</p>` : ""}
+                    <p>Cantidad: ${producto.cantidad}</p>
+                    <p>Subtotal: $${producto.precio * producto.cantidad} MXN</p>
+                    <button onclick="eliminarProducto(${index})">Eliminar</button>
+                </div>
+            </div>
+        `;
+    });
+
+    if (promos.length > 0) {
+        resumenPromos.innerHTML = `
+            <h3>Promociones aplicadas</h3>
+            ${promos.map(promo => `<p>✓ ${promo}</p>`).join("")}
+        `;
+    }
+
+    totalTexto.textContent = "Total: $" + total + " MXN";
+}
+
+function eliminarProducto(index) {
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+function vaciarCarrito() {
+    localStorage.removeItem("carrito");
+    carrito = [];
+    mostrarCarrito();
+}
+
+function ordenarWhatsApp() {
+    const nombre = document.getElementById("nombreCliente").value.trim();
+
+    if (carrito.length === 0) {
+        alert("Tu carrito está vacío");
+        return;
+    }
+
+    if (nombre === "") {
+        alert("Escribe tu nombre primero");
+        return;
+    }
+
+    let mensaje = `Hola, soy ${nombre}. Quiero ordenar:%0A%0A`;
+    let total = 0;
+
+    carrito.forEach(producto => {
+        const subtotal = producto.precio * producto.cantidad;
+        total += subtotal;
+
+        mensaje += `• ${producto.nombre} (${producto.tipo}) x${producto.cantidad} - $${subtotal} MXN`;
+
+        if (producto.promo) {
+            mensaje += ` - ${producto.promo}`;
+        }
+
+        mensaje += `%0A`;
+    });
+
+    mensaje += `%0ATotal: $${total} MXN`;
+
+    window.open("https://wa.me/529993348124?text=" + mensaje, "_blank");
+}
+
+mostrarCarrito();
+</script>
+</body>
+</html>

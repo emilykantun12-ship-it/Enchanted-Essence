@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Enchanted Essence</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+<header>
+    <div class="header-superior">
+        <div class="logo-box">
+            <img src="../imagenes/logo.jpeg" alt="Logo Enchanted Essence">
+        </div>
+
+        <div class="titulo-header">
+            <h1>Enchanted Essence</h1>
+            <p class="slogan">Fragancias que encantan tus sentidos</p>
+        </div>
+    </div>
+
+    <nav>
+        <a class="" href="../index.html">Inicio</a>
+        <a class="activo" href="../paginas/productos.html">Productos</a>
+        <a class="" href="../paginas/ofertas.html">Ofertas</a>
+        <a class="" href="../paginas/nosotros.html">Nosotros</a>
+        <a class="" href="../paginas/contacto.html">Contacto</a>
+        <a class="" href="../paginas/carrito.html">🛒 Carrito</a>
+    </nav>
+</header>
+
+<section class="container">
+    <h2 class="section-title">Nuestros productos</h2>
+    
+<h2 class="categoria-title">Geles antibacteriales</h2>
+<div class="cards">
+    <div class="card">
+        <img src="../imagenes/gel1.png" alt="Strawberry Pound Cake">
+        <h3>Strawberry Pound Cake</h3>
+        <p class="precio">$65 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Gel antibacterial', 'Strawberry Pound Cake', 65, '../imagenes/gel1.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/gel2.png" alt="Cozy Vanilla Almond">
+        <h3>Cozy Vanilla Almond</h3>
+        <p class="precio">$65 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Gel antibacterial', 'Cozy Vanilla Almond', 65, '../imagenes/gel2.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/gel3.png" alt="Champagne Toast">
+        <h3>Champagne Toast</h3>
+        <p class="precio">$65 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Gel antibacterial', 'Champagne Toast', 65, '../imagenes/gel3.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/gel4.png" alt="Lavender Bergamot">
+        <h3>Lavender Bergamot</h3>
+        <p class="precio">$65 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Gel antibacterial', 'Lavender Bergamot', 65, '../imagenes/gel4.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+</div>
+
+<h2 class="categoria-title">Cremas corporales</h2>
+<div class="cards">
+    <div class="card">
+        <img src="../imagenes/crema1.png" alt="In The Stars">
+        <h3>In The Stars</h3>
+        <p class="precio">$299 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Crema corporal', 'In The Stars', 299, '../imagenes/crema1.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/crema2.png" alt="Lavender + Vanilla">
+        <h3>Lavender + Vanilla</h3>
+        <p class="precio">$299 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Crema corporal', 'Lavender + Vanilla', 299, '../imagenes/crema2.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/crema3.png" alt="Pure Wonder">
+        <h3>Pure Wonder</h3>
+        <p class="precio">$299 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Crema corporal', 'Pure Wonder', 299, '../imagenes/crema3.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/crema4.png" alt="Warm Vanilla Sugar">
+        <h3>Warm Vanilla Sugar</h3>
+        <p class="precio">$299 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Crema corporal', 'Warm Vanilla Sugar', 299, '../imagenes/crema4.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+</div>
+
+<h2 class="categoria-title">Lociones</h2>
+<div class="cards">
+    <div class="card">
+        <img src="../imagenes/locion1.png" alt="A Thousand Wishes">
+        <h3>A Thousand Wishes</h3>
+        <p class="precio">$310 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Loción', 'A Thousand Wishes', 310, '../imagenes/locion1.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/locion2.png" alt="Japanese Cherry">
+        <h3>Japanese Cherry</h3>
+        <p class="precio">$310 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Loción', 'Japanese Cherry', 310, '../imagenes/locion2.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/locion3.png" alt="Touch Of Gold">
+        <h3>Touch Of Gold</h3>
+        <p class="precio">$310 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Loción', 'Touch Of Gold', 310, '../imagenes/locion3.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+    <div class="card">
+        <img src="../imagenes/locion4.png" alt="Into The Night">
+        <h3>Into The Night</h3>
+        <p class="precio">$310 MXN</p>
+
+        <div class="cantidad-box">
+            <button onclick="cambiarCantidad(this, -1)">−</button>
+            <span>1</span>
+            <button onclick="cambiarCantidad(this, 1)">+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarProducto(this, 'Loción', 'Into The Night', 310, '../imagenes/locion4.png')">
+            🛒 Agregar al carrito
+        </button>
+    </div>
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 COBACAM Plantel 08 Nunkiní</p>
+</footer>
+
+<script>
+function cambiarCantidad(boton, cambio) {
+    const numero = boton.parentElement.querySelector("span");
+    let cantidad = Number(numero.textContent) + cambio;
+
+    if (cantidad < 1) {
+        cantidad = 1;
+    }
+
+    numero.textContent = cantidad;
+}
+
+function agregarProducto(boton, tipo, nombre, precio, imagen) {
+    const card = boton.closest(".card");
+    const cantidad = Number(card.querySelector(".cantidad-box span").textContent);
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    carrito.push({
+        tipo: tipo,
+        nombre: nombre,
+        precio: precio,
+        imagen: imagen,
+        cantidad: cantidad
+    });
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    boton.textContent = "✓ Agregado";
+    boton.classList.add("agregado");
+
+    setTimeout(() => {
+        boton.textContent = "🛒 Agregar al carrito";
+        boton.classList.remove("agregado");
+    }, 1200);
+}
+</script>
+</body>
+</html>
